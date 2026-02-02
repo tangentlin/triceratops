@@ -1,0 +1,40 @@
+{
+  "name": "triceratops",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A visual 3-way merge tool for VSCode",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tangentlin/triceratops"
+  },
+  "bugs": {
+    "url": "https://github.com/tangentlin/triceratops/issues"
+  },
+  "keywords": [
+    "git",
+    "merge",
+    "3-way merge",
+    "merge conflict"
+  ],
+  "scripts": {
+    "build": "pnpm -r run build",
+    "test": "vitest run",
+    "check:lint": "oxlint packages",
+    "check:style": "oxfmt .",
+    "format:check": "oxfmt --check .",
+    "changelog": "changelogen --no-commit --no-tag"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^20.4.1",
+    "@commitlint/config-conventional": "^20.4.1",
+    "@types/node": "^20.11.0",
+    "@vitest/coverage-v8": "^4.0.18",
+    "changelogen": "^0.6.2",
+    "esbuild": "^0.27.2",
+    "oxfmt": "^0.26.0",
+    "oxlint": "^1.43.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  }
+}

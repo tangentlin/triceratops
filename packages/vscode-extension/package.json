@@ -1,0 +1,225 @@
+{
+  "name": "triceratops",
+  "displayName": "Triceratops",
+  "description": "A visual 3-way merge tool for VSCode",
+  "version": "0.1.0",
+  "license": "MIT",
+  "publisher": "tangent",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tangentlin/triceratops"
+  },
+  "bugs": {
+    "url": "https://github.com/tangentlin/triceratops/issues"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "merge",
+    "3-way merge",
+    "merge conflict"
+  ],
+  "main": "./dist/extension.js",
+  "scripts": {
+    "prebuild": "pnpm --filter @triceratops/merge-ui run build:webview && mkdir -p dist/webview && cp ../merge-ui/dist/webview/* dist/webview/",
+    "build": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --target=node20 --main-fields=module,main",
+    "watch": "pnpm run build --sourcemap --watch",
+    "package": "pnpm run build && vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.7.1",
+    "esbuild": "^0.27.2"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "triceratops.openInMergeEditor",
+        "title": "Resolve in Triceratops",
+        "category": "Triceratops",
+        "icon": "$(git-merge)"
+      },
+      {
+        "command": "triceratops.openAllConflicts",
+        "title": "Open All Conflicts in Triceratops",
+        "category": "Triceratops",
+        "icon": "$(git-merge)"
+      },
+      {
+        "command": "triceratops.configureGitMergetool",
+        "title": "Configure Git to Use Triceratops",
+        "category": "Triceratops"
+      },
+      {
+        "command": "triceratops.acceptOurs",
+        "title": "Accept Ours",
+        "category": "Triceratops",
+        "enablement": "triceratops.activeFileHasConflicts"
+      },
+      {
+        "command": "triceratops.acceptTheirs",
+        "title": "Accept Theirs",
+        "category": "Triceratops",
+        "enablement": "triceratops.activeFileHasConflicts"
+      },
+      {
+        "command": "triceratops.acceptBoth",
+        "title": "Accept Both",
+        "category": "Triceratops",
+        "enablement": "triceratops.activeFileHasConflicts"
+      },
+      {
+        "command": "triceratops.nextConflict",
+        "title": "Go to Next Conflict",
+        "category": "Triceratops",
+        "enablement": "triceratops.activeFileHasConflicts"
+      },
+      {
+        "command": "triceratops.previousConflict",
+        "title": "Go to Previous Conflict",
+        "category": "Triceratops",
+        "enablement": "triceratops.activeFileHasConflicts"
+      }
+    ],
+    "menus": {
+      "scm/resourceState/context": [
+        {
+          "command": "triceratops.openInMergeEditor",
+          "when": "scmResourceState == conflict",
+          "group": "inline"
+        },
+        {
+          "command": "triceratops.openInMergeEditor",
+          "when": "scmResourceState == conflict",
+          "group": "1_modification"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "triceratops.openInMergeEditor",
+          "when": "triceratops.activeFileHasConflicts",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "triceratops.openInMergeEditor",
+          "when": "triceratops.activeFileHasConflicts",
+          "group": "1_modification"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "triceratops.openInMergeEditor",
+          "when": "triceratops.activeFileHasConflicts"
+        },
+        {
+          "command": "triceratops.openAllConflicts"
+        },
+        {
+          "command": "triceratops.configureGitMergetool"
+        },
+        {
+          "command": "triceratops.acceptOurs",
+          "when": "false"
+        },
+        {
+          "command": "triceratops.acceptTheirs",
+          "when": "false"
+        },
+        {
+          "command": "triceratops.acceptBoth",
+          "when": "false"
+        },
+        {
+          "command": "triceratops.nextConflict",
+          "when": "false"
+        },
+        {
+          "command": "triceratops.previousConflict",
+          "when": "false"
+        }
+      ]
+    },
+    "customEditors": [
+      {
+        "viewType": "triceratops.mergeEditor",
+        "displayName": "Triceratops Merge Editor",
+        "selector": [
+          {
+            "filenamePattern": "*.triceratops-merge"
+          }
+        ],
+        "priority": "option"
+      }
+    ],
+    "configuration": {
+      "title": "Triceratops",
+      "properties": {
+        "triceratops.showConflictNotification": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show notification when opening a file with merge conflicts"
+        },
+        "triceratops.autoStageOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically stage the file after resolving conflicts"
+        },
+        "triceratops.contextLines": {
+          "type": "number",
+          "default": 3,
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Number of context lines to show around conflicts"
+        },
+        "triceratops.showMinimap": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show minimap in merge editor"
+        },
+        "triceratops.showConnectors": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show connector lines between panels"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "triceratops.nextConflict",
+        "key": "alt+down",
+        "when": "activeCustomEditorId == 'triceratops.mergeEditor'"
+      },
+      {
+        "command": "triceratops.previousConflict",
+        "key": "alt+up",
+        "when": "activeCustomEditorId == 'triceratops.mergeEditor'"
+      },
+      {
+        "command": "triceratops.acceptOurs",
+        "key": "alt+1",
+        "when": "activeCustomEditorId == 'triceratops.mergeEditor'"
+      },
+      {
+        "command": "triceratops.acceptTheirs",
+        "key": "alt+2",
+        "when": "activeCustomEditorId == 'triceratops.mergeEditor'"
+      },
+      {
+        "command": "triceratops.acceptBoth",
+        "key": "alt+3",
+        "when": "activeCustomEditorId == 'triceratops.mergeEditor'"
+      }
+    ]
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  }
+}
