@@ -1,0 +1,48 @@
+{
+  "name": "@triceratops/merge-ui",
+  "version": "0.1.0",
+  "description": "React components for 3-way merge UI with CodeMirror 6",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "build:webview": "esbuild src/webview-entry.tsx --bundle --outfile=dist/webview/index.js --format=esm --platform=browser --target=es2020 --loader:.css=css --minify",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
+  },
+  "dependencies": {
+    "@triceratops/merge-engine": "workspace:*",
+    "@codemirror/state": "^6.5.2",
+    "@codemirror/view": "^6.36.5",
+    "@codemirror/language": "^6.11.0",
+    "@codemirror/commands": "^6.8.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@storybook/react": "^10.2.1",
+    "@storybook/react-vite": "^10.2.1",
+    "esbuild": "^0.27.2",
+    "storybook": "^10.2.1",
+    "vite": "^7.3.0"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  }
+}

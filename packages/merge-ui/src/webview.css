@@ -1,0 +1,146 @@
+/**
+ * Triceratops WebView Styles
+ */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--vscode-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  font-size: var(--vscode-font-size, 13px);
+  background: var(--vscode-editor-background, #1e1e1e);
+  color: var(--vscode-editor-foreground, #d4d4d4);
+}
+
+/* Toolbar styles */
+.toolbar {
+  display: flex;
+  align-items: center;
+  padding: 4px 8px;
+  background: var(--vscode-editorGroupHeader-tabsBackground, #252526);
+  border-bottom: 1px solid var(--vscode-editorGroupHeader-tabsBorder, #1e1e1e);
+  gap: 8px;
+}
+
+.toolbar-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  border: none;
+  border-radius: 2px;
+  background: var(--vscode-button-secondaryBackground, #3a3d41);
+  color: var(--vscode-button-secondaryForeground, #cccccc);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.toolbar-button:hover {
+  background: var(--vscode-button-secondaryHoverBackground, #45494e);
+}
+
+.toolbar-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.toolbar-button-primary {
+  background: var(--vscode-button-background, #0e639c);
+  color: var(--vscode-button-foreground, #ffffff);
+}
+
+.toolbar-button-primary:hover {
+  background: var(--vscode-button-hoverBackground, #1177bb);
+}
+
+.toolbar-separator {
+  width: 1px;
+  height: 20px;
+  background: var(--vscode-editorGroupHeader-tabsBorder, #1e1e1e);
+}
+
+.toolbar-status {
+  color: var(--vscode-descriptionForeground, #8b8b8b);
+  font-size: 12px;
+}
+
+/* Panel styles */
+.merge-view {
+  background: var(--vscode-editor-background, #1e1e1e);
+}
+
+.panel-header {
+  padding: 4px 8px;
+  background: var(--vscode-editorGroupHeader-tabsBackground, #252526);
+  color: var(--vscode-editorGroupHeader-tabsForeground, #cccccc);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid var(--vscode-editorGroupHeader-tabsBorder, #1e1e1e);
+}
+
+/* Conflict region colors */
+.conflict-ours {
+  background: var(--vscode-merge-currentHeaderBackground, rgba(64, 200, 174, 0.5));
+}
+
+.conflict-theirs {
+  background: var(--vscode-merge-incomingHeaderBackground, rgba(64, 166, 255, 0.5));
+}
+
+.conflict-base {
+  background: var(--vscode-merge-commonHeaderBackground, rgba(96, 96, 96, 0.4));
+}
+
+/* Conflict controls */
+.conflict-controls {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--vscode-editorWidget-background, #252526);
+  border-radius: 4px;
+}
+
+.conflict-controls button {
+  padding: 2px 6px;
+  font-size: 11px;
+  border: 1px solid var(--vscode-button-border, transparent);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+/* Minimap */
+.minimap {
+  background: var(--vscode-minimap-background, #1e1e1e);
+}
+
+/* Connectors */
+.connector-overlay {
+  pointer-events: none;
+}
+
+.connector-path {
+  fill: none;
+  stroke-width: 2;
+}
+
+.connector-path.ours {
+  stroke: var(--vscode-merge-currentHeaderBackground, rgba(64, 200, 174, 0.6));
+}
+
+.connector-path.theirs {
+  stroke: var(--vscode-merge-incomingHeaderBackground, rgba(64, 166, 255, 0.6));
+}
+
+.connector-path.conflict {
+  stroke: var(--vscode-editorWarning-foreground, #cca700);
+}

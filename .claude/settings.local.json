@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm add:*)",
+      "Bash(pnpm remove:*)",
+      "Bash(pnpm test:*)",
+      "Bash(pnpm run build:*)",
+      "Bash(pnpm run check:*)",
+      "Bash(pnpm run format:*)",
+      "Bash(pnpm run lint:*)",
+      "Bash(pnpm run package:*)",
+      "Bash(pnpm exec husky:*)",
+      "Bash(npx tsc:*)",
+      "Bash(sl diff:*)",
+      "Bash(sl pr:*)",
+      "Bash(sl pr submit:*)",
+      "Bash(sl metaedit:*)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:sapling-scm.com)",
+      "Bash(pnpm exec changelogen:*)",
+      "Bash(sl metaedit -m \"$\\(cat <<''EOF''\nfix: correct changelog generation between releases\n\n## Summary\n\nFixes the release workflow to correctly generate changelogs by explicitly passing the\nversion range to changelogen. Previously, changelogen would compare a tag to itself\n\\(e.g., `v1.1.1...v1.1.1`\\) because it couldn''t determine the correct \"from\" reference\nwhen the release tag already existed. This ensures release notes accurately reflect\nchanges between consecutive versions.\n\nAlso retroactively fixes the v1.1.1 changelog entry with the correct changes.\n\n## Key Changes\n\n- Pass explicit `--from` and `--to` flags to changelogen using the previous and current\n  git tags\n- Add fallback logic for first releases when no previous tag exists\n- Fix CHANGELOG.md v1.1.1 entry with actual changes from v1.1.0\nEOF\n\\)\")",
+      "Bash(sl status:*)",
+      "Bash(sl st)",
+      "Bash(sl log:*)",
+      "Bash(sl root)",
+      "Bash(git rev-parse:*)",
+      "Bash(find:*)",
+      "Bash(pnpm run test:*)",
+      "Bash(sl config:*)",
+      "Bash(echo:*)",
+      "Bash(asdf current:*)",
+      "Bash(npm uninstall:*)",
+      "Bash(export PATH=\"$HOME/.local/bin:$PATH\")",
+      "Bash(claude --version:*)",
+      "Bash(pnpm install:*)",
+      "Bash(pnpm --filter @triceratops/merge-ui run build:webview:*)"
+    ]
+  }
+}

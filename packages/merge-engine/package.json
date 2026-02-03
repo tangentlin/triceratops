@@ -1,0 +1,28 @@
+{
+  "name": "@triceratops/merge-engine",
+  "version": "0.1.0",
+  "description": "Pure TypeScript diff3 algorithm and state management for 3-way merge",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "diff-match-patch": "^1.0.5",
+    "@types/diff-match-patch": "^1.0.36"
+  },
+  "dependencies": {}
+}
